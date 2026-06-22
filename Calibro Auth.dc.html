@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height:100%; }
+  body { font-family: 'Hanken Grotesk', system-ui, sans-serif; background:#F4F1EA; color:#1C1A17; -webkit-font-smoothing:antialiased; }
+  @keyframes formIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .field input{ width:100%; border:none; border-bottom:1px solid rgba(28,26,23,0.22); background:transparent; padding:11px 2px; font-family:'Hanken Grotesk',sans-serif; font-size:15px; color:#1C1A17; outline:none; transition:border-color .3s ease; }
+  .field input::placeholder{ color:#b3ac9e; }
+  .field input:focus{ border-bottom-color:#1C1A17; }
+  .social{ cursor:pointer; transition:background .3s ease, border-color .3s ease; }
+  .social:hover{ background:#fff; border-color:rgba(28,26,23,0.32); }
+  .btn-fill{ cursor:pointer; transition:background .35s ease, color .35s ease; }
+  .btn-fill:hover{ background:#9a4f33; color:#F4F1EA; }
+  .lnk{ cursor:pointer; color:#9a4f33; text-decoration:none; border-bottom:1px solid rgba(154,79,51,0.35); padding-bottom:1px; transition:border-color .3s; }
+  .lnk:hover{ border-color:#9a4f33; }
+  .otpbox{ text-align:center; font-family:'Cormorant Garamond',serif; font-size:30px; color:#1C1A17; border:1px solid rgba(28,26,23,0.2); background:#FBF9F4; outline:none; transition:border-color .25s ease, background .25s ease; }
+  .otpbox:focus{ border-color:#1C1A17; background:#fff; }
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="height:100vh; display:flex; overflow:hidden;">
+
+  <!-- ============ LEFT IMAGE PANEL ============ -->
+  <div style="width:46%; position:relative; overflow:hidden; flex-shrink:0;">
+    <img src="uploads/Products - Mohdern - 6_22_2026 9-37-39 PM/5-moss.jpg" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(18,16,14,0.58) 0%,rgba(18,16,14,0.28) 16%,rgba(18,16,14,0.04) 46%,rgba(18,16,14,0.04) 54%,rgba(18,16,14,0.28) 84%,rgba(18,16,14,0.58) 100%);"></div>
+    <a href="Calibro.dc.html" style="position:absolute; top:40px; left:48px; font-family:'Cormorant Garamond',serif; font-size:26px; letter-spacing:0.42em; font-weight:500; padding-left:0.42em; color:#F4F1EA; text-decoration:none;">CALIBRO</a>
+    <div style="position:absolute; bottom:48px; left:48px; right:48px; color:#F4F1EA;">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:30px; line-height:1.3; font-style:italic; max-width:420px;">The essence of design, made to order in Italy.</div>
+    </div>
+  </div>
+
+  <!-- ============ RIGHT FORM PANEL ============ -->
+  <div style="flex:1; overflow-y:auto; display:flex; flex-direction:column;">
+    <div style="display:flex; justify-content:flex-end; padding:32px 48px 0;">
+      <a href="Calibro.dc.html" style="font-size:13px; letter-spacing:0.04em; color:#8a8273; text-decoration:none;">← Back to site</a>
+    </div>
+
+    <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:40px 48px 64px;">
+      <div style="width:100%; max-width:452px;">
+
+        <!-- ===== LOGIN ===== -->
+        <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+          <div style="opacity:1;">
+            <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:18px;">Welcome back</div>
+            <h1 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:46px; line-height:1.0; margin:0 0 34px;">Sign in</h1>
+
+            <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:28px;">
+              <div class="social" onClick="{{ social }}" style="display:flex; align-items:center; justify-content:center; gap:12px; border:1px solid rgba(28,26,23,0.18); background:#FBF9F4; padding:14px; font-size:14px;"><span>{{ gIcon }}</span> Continue with Google</div>
+              <div class="social" onClick="{{ social }}" style="display:flex; align-items:center; justify-content:center; gap:11px; border:1px solid rgba(28,26,23,0.18); background:#FBF9F4; padding:14px; font-size:14px;"><span>{{ aIcon }}</span> Continue with Apple</div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:28px;"><div style="flex:1; height:1px; background:rgba(28,26,23,0.12);"></div><span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#a39b8c;">OR</span><div style="flex:1; height:1px; background:rgba(28,26,23,0.12);"></div></div>
+
+            <div class="field" style="margin-bottom:22px;">
+              <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459; margin-bottom:8px;">Email</label>
+              <input name="lemail" type="email" placeholder="you@email.com">
+              <sc-if value="{{ errors.lemail }}" hint-placeholder-val="{{ false }}"><div style="color:#b4452c; font-size:12px; margin-top:7px;">{{ errors.lemail }}</div></sc-if>
+            </div>
+            <div class="field" style="margin-bottom:14px;">
+              <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459; margin-bottom:8px;">Password</label>
+              <input name="lpassword" type="password" placeholder="••••••••">
+              <sc-if value="{{ errors.lpassword }}" hint-placeholder-val="{{ false }}"><div style="color:#b4452c; font-size:12px; margin-top:7px;">{{ errors.lpassword }}</div></sc-if>
+            </div>
+            <div style="text-align:right; margin-bottom:30px;"><span class="lnk" style="font-size:13px;">Forgot password?</span></div>
+
+            <div class="btn-fill" onClick="{{ submitLogin }}" style="text-align:center; background:#1C1A17; color:#F4F1EA; padding:17px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">Sign in</div>
+
+            <div style="text-align:center; margin-top:30px; font-size:14px; color:#6f685c;">New to Calibro? <span class="lnk" onClick="{{ goSignup }}">Create an account</span></div>
+          </div>
+        </sc-if>
+
+        <!-- ===== SIGNUP ===== -->
+        <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+          <div style="opacity:1;">
+            <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:18px;">Join Calibro</div>
+            <h1 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:46px; line-height:1.0; margin:0 0 30px;">Create your account</h1>
+
+            <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:26px;">
+              <div class="social" onClick="{{ social }}" style="display:flex; align-items:center; justify-content:center; gap:12px; border:1px solid rgba(28,26,23,0.18); background:#FBF9F4; padding:14px; font-size:14px;"><span>{{ gIcon }}</span> Sign up with Google</div>
+              <div class="social" onClick="{{ social }}" style="display:flex; align-items:center; justify-content:center; gap:11px; border:1px solid rgba(28,26,23,0.18); background:#FBF9F4; padding:14px; font-size:14px;"><span>{{ aIcon }}</span> Sign up with Apple</div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:28px;"><div style="flex:1; height:1px; background:rgba(28,26,23,0.12);"></div><span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#a39b8c;">OR</span><div style="flex:1; height:1px; background:rgba(28,26,23,0.12);"></div></div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:22px;">
+              <div class="field">
+                <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459; margin-bottom:8px;">First name</label>
+                <input name="first" type="text" placeholder="Giulia">
+                <sc-if value="{{ errors.first }}" hint-placeholder-val="{{ false }}"><div style="color:#b4452c; font-size:12px; margin-top:7px;">{{ errors.first }}</div></sc-if>
+              </div>
+              <div class="field">
+                <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459; margin-bottom:8px;">Last name</label>
+                <input name="last" type="text" placeholder="Conti">
+                <sc-if value="{{ errors.last }}" hint-placeholder-val="{{ false }}"><div style="color:#b4452c; font-size:12px; margin-top:7px;">{{ errors.last }}</div></sc-if>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:22px;">
+              <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459; margin-bottom:8px;">Email</label>
+              <input name="email" type="email" placeholder="you@email.com">
+              <sc-if value="{{ errors.email }}" hint-placeholder-val="{{ false }}"><div style="color:#b4452c; font-size:12px; margin-top:7px;">{{ errors.email }}</div></sc-if>
+            </div>
+            <div class="field" style="margin-bottom:22px;">
+              <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459; margin-bottom:8px;">Phone number</label>
+              <input name="phone" type="tel" placeholder="+39 320 000 0000">
+              <sc-if value="{{ errors.phone }}" hint-placeholder-val="{{ false }}"><div style="color:#b4452c; font-size:12px; margin-top:7px;">{{ errors.phone }}</div></sc-if>
+            </div>
+            <div class="field" style="margin-bottom:24px;">
+              <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459; margin-bottom:8px;">Password</label>
+              <input name="password" type="password" placeholder="At least 8 characters">
+              <sc-if value="{{ errors.password }}" hint-placeholder-val="{{ false }}"><div style="color:#b4452c; font-size:12px; margin-top:7px;">{{ errors.password }}</div></sc-if>
+            </div>
+
+            <div onClick="{{ toggleAgree }}" style="display:flex; align-items:flex-start; gap:12px; margin-bottom:28px; cursor:pointer;">
+              <div style="width:18px; height:18px; flex-shrink:0; margin-top:1px; border:1px solid rgba(28,26,23,0.35); background:{{ agreeBg }}; display:flex; align-items:center; justify-content:center;">{{ checkIcon }}</div>
+              <div style="font-size:13px; line-height:1.5; color:#6f685c;">I agree to Calibro's <span class="lnk">Terms of Service</span> and <span class="lnk">Privacy Policy</span>.</div>
+            </div>
+            <sc-if value="{{ errors.agree }}" hint-placeholder-val="{{ false }}"><div style="color:#b4452c; font-size:12px; margin:-18px 0 22px;">{{ errors.agree }}</div></sc-if>
+
+            <div class="btn-fill" onClick="{{ submitSignup }}" style="text-align:center; background:#1C1A17; color:#F4F1EA; padding:17px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">Create account</div>
+
+            <div style="text-align:center; margin-top:28px; font-size:14px; color:#6f685c;">Already have an account? <span class="lnk" onClick="{{ goLogin }}">Sign in</span></div>
+          </div>
+        </sc-if>
+
+        <!-- ===== OTP ===== -->
+        <sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+          <div style="opacity:1;">
+            <span class="lnk" onClick="{{ goSignup }}" style="font-size:13px; color:#8a8273; border:none;">← Back</span>
+            <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin:26px 0 18px;">Verify your email</div>
+            <h1 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:46px; line-height:1.0; margin:0 0 20px;">Enter the code</h1>
+            <p style="font-size:15px; line-height:1.7; color:#6f685c; margin:0 0 38px;">We've sent a 6-digit verification code to <span style="color:#1C1A17;">{{ email }}</span>. Enter it below to confirm your account.</p>
+
+            <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:34px;">
+              <sc-for list="{{ otpCells }}" as="c" hint-placeholder-count="6">
+                <input class="otpbox" data-otp="{{ c.idx }}" type="text" inputmode="numeric" maxlength="1" value="{{ c.value }}" onInput="{{ c.onInput }}" onKeyDown="{{ c.onKeyDown }}" style="aspect-ratio:1/1; width:100%;">
+              </sc-for>
+            </div>
+
+            <div class="btn-fill" onClick="{{ verifyOtp }}" style="text-align:center; background:{{ verifyBg }}; color:#F4F1EA; padding:17px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; pointer-events:{{ verifyPe }};">Verify &amp; continue</div>
+
+            <div style="text-align:center; margin-top:28px; font-size:14px; color:#6f685c;">
+              <sc-if value="{{ resendReady }}" hint-placeholder-val="{{ false }}"><span class="lnk" onClick="{{ resendCode }}">Resend code</span></sc-if>
+              <sc-if value="{{ resendWaiting }}" hint-placeholder-val="{{ false }}"><span>Resend code in {{ resend }}s</span></sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== DONE ===== -->
+        <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center; opacity:1;">
+            <div style="width:74px; height:74px; border-radius:50%; border:1px solid #9a4f33; display:flex; align-items:center; justify-content:center; margin:0 auto 32px;">{{ checkLarge }}</div>
+            <h1 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:44px; line-height:1.05; margin:0 0 18px;">{{ doneTitle }}</h1>
+            <p style="font-size:16px; line-height:1.7; color:#6f685c; margin:0 auto 36px; max-width:380px;">{{ doneText }}</p>
+            <a href="Calibro.dc.html" class="btn-fill" style="display:inline-block; background:#1C1A17; color:#F4F1EA; padding:16px 36px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none;">Enter Calibro →</a>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 'login', errors: {}, agree: false, otp: ['', '', '', '', '', ''], resend: 30, email: 'you@email.com', doneMode: 'signed' };
+
+  componentWillUnmount() { if (this._t) clearInterval(this._t); }
+
+  val(n) { const el = this.rootEl && this.rootEl.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; }
+
+  goLogin() { this.setState({ screen: 'login', errors: {} }); }
+  goSignup() { this.setState({ screen: 'signup', errors: {} }); }
+  toggleAgree() { this.setState((s) => ({ agree: !s.agree })); }
+  social() { this.setState({ screen: 'done', doneMode: 'signed' }); }
+
+  startResend() {
+    if (this._t) clearInterval(this._t);
+    this._t = setInterval(() => {
+      this.setState((s) => {
+        const r = s.resend > 0 ? s.resend - 1 : 0;
+        if (r <= 0 && this._t) { clearInterval(this._t); this._t = null; }
+        return { resend: r };
+      });
+    }, 1000);
+  }
+
+  submitLogin() {
+    const e = this.val('lemail'), p = this.val('lpassword');
+    const errors = {};
+    if (!e) errors.lemail = 'Required'; else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) errors.lemail = 'Enter a valid email';
+    if (!p) errors.lpassword = 'Required';
+    if (Object.keys(errors).length) { this.setState({ errors }); return; }
+    this.setState({ errors: {}, doneMode: 'signed', screen: 'done' });
+  }
+
+  submitSignup() {
+    const f = this.val('first'), l = this.val('last'), e = this.val('email'), p = this.val('phone'), pw = this.val('password');
+    const errors = {};
+    if (!f) errors.first = 'Required';
+    if (!l) errors.last = 'Required';
+    if (!e) errors.email = 'Required'; else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) errors.email = 'Enter a valid email';
+    if (!p) errors.phone = 'Required'; else if (p.replace(/\D/g, '').length < 7) errors.phone = 'Enter a valid number';
+    if (!pw) errors.password = 'Required'; else if (pw.length < 8) errors.password = 'At least 8 characters';
+    if (!this.state.agree) errors.agree = 'Please accept the terms to continue';
+    if (Object.keys(errors).length) { this.setState({ errors }); return; }
+    this.setState({ errors: {}, email: e, screen: 'otp', otp: ['', '', '', '', '', ''], resend: 30 });
+    this.startResend();
+    setTimeout(() => { const el = this.rootEl && this.rootEl.querySelector('[data-otp="0"]'); if (el) el.focus(); }, 60);
+  }
+
+  otpInput(i, e) {
+    const v = (e.target.value || '').replace(/\D/g, '').slice(-1);
+    const otp = this.state.otp.slice(); otp[i] = v;
+    this.setState({ otp });
+    if (v && i < 5) { const n = this.rootEl.querySelector('[data-otp="' + (i + 1) + '"]'); if (n) n.focus(); }
+  }
+  otpKey(i, e) {
+    if (e.key === 'Backspace' && !this.state.otp[i] && i > 0) { const p = this.rootEl.querySelector('[data-otp="' + (i - 1) + '"]'); if (p) p.focus(); }
+  }
+  resendCode() { this.setState({ resend: 30, otp: ['', '', '', '', '', ''] }); this.startResend(); }
+  verifyOtp() {
+    if (this.state.otp.join('').length === 6) { this.setState({ screen: 'done', doneMode: 'verified' }); }
+  }
+
+  renderVals() {
+    const s = this.state;
+    const gIcon = React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 18 18', style: { display: 'block' } },
+      React.createElement('path', { fill: '#4285F4', d: 'M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.71-1.57 2.68-3.89 2.68-6.62z' }),
+      React.createElement('path', { fill: '#34A853', d: 'M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z' }),
+      React.createElement('path', { fill: '#FBBC05', d: 'M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33z' }),
+      React.createElement('path', { fill: '#EA4335', d: 'M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 9 0 9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z' }),
+    );
+    const aIcon = React.createElement('svg', { width: 16, height: 19, viewBox: '0 0 17 20', fill: '#1C1A17', style: { display: 'block' } },
+      React.createElement('path', { d: 'M12.5 10.6c0-2 1.5-2.9 1.6-3-.9-1.3-2.2-1.5-2.7-1.5-1.1-.1-2.2.7-2.8.7-.6 0-1.5-.6-2.4-.6-1.2 0-2.4.7-3 1.8-1.3 2.3-.3 5.6 1 7.4.6.9 1.3 1.9 2.2 1.8.9 0 1.2-.6 2.3-.6s1.4.6 2.3.6 1.5-.9 2.1-1.7c.4-.6.6-1.1.8-1.6-1.8-.7-1.7-2.7-1.7-2.7zM10.8 4.9c.5-.6.8-1.5.7-2.3-.7 0-1.6.5-2.1 1.1-.4.5-.8 1.3-.7 2.1.8.1 1.6-.4 2.1-.9z' }),
+    );
+    const checkIcon = s.agree ? React.createElement('svg', { width: 11, height: 11, viewBox: '0 0 12 12', style: { display: 'block' } }, React.createElement('path', { d: 'M2 6.2l2.6 2.6L10 3', stroke: '#F4F1EA', strokeWidth: 1.8, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' })) : '';
+    const checkLarge = React.createElement('svg', { width: 30, height: 30, viewBox: '0 0 30 30', style: { display: 'block' } }, React.createElement('path', { d: 'M7 15.5l5 5L23 9', stroke: '#9a4f33', strokeWidth: 1.6, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }));
+
+    const complete = s.otp.join('').length === 6;
+    return {
+      setRoot: (el) => { this.rootEl = el; },
+      isLogin: s.screen === 'login', isSignup: s.screen === 'signup', isOtp: s.screen === 'otp', isDone: s.screen === 'done',
+      errors: s.errors || {},
+      gIcon, aIcon, checkIcon, checkLarge,
+      agreeBg: s.agree ? '#1C1A17' : 'transparent',
+      social: () => this.social(),
+      goLogin: () => this.goLogin(), goSignup: () => this.goSignup(),
+      toggleAgree: () => this.toggleAgree(),
+      submitLogin: () => this.submitLogin(), submitSignup: () => this.submitSignup(),
+      verifyOtp: () => this.verifyOtp(), resendCode: () => this.resendCode(),
+      email: s.email,
+      otpCells: s.otp.map((v, i) => ({ idx: i, value: v, onInput: (e) => this.otpInput(i, e), onKeyDown: (e) => this.otpKey(i, e) })),
+      verifyBg: complete ? '#1C1A17' : '#b8b2a4',
+      verifyPe: complete ? 'auto' : 'none',
+      resend: s.resend,
+      resendReady: s.resend <= 0,
+      resendWaiting: s.resend > 0,
+      doneTitle: s.doneMode === 'verified' ? 'You\u2019re all set' : 'Welcome back',
+      doneText: s.doneMode === 'verified'
+        ? 'Your account is verified. Welcome to Calibro — your made-to-order journey begins here.'
+        : 'You\u2019re signed in. Explore the 2026 collection and start building your project.',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Hanken Grotesk', system-ui, sans-serif; background:#F0EDE8; color:#1C1A17; -webkit-font-smoothing:antialiased; }
+  @keyframes cardIn { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  [data-reveal] { opacity:0; transform:translateY(30px); transition:opacity 1s cubic-bezier(.2,.6,.2,1), transform 1s cubic-bezier(.2,.6,.2,1); }
+  [data-reveal].in { opacity:1; transform:none; }
+  [data-nav]{ background:rgba(240,237,232,0.92); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#1C1A17; border-bottom:1px solid rgba(28,26,23,.08); transition:background .4s ease; }
+  .navlink{ position:relative; cursor:pointer; color:inherit; text-decoration:none; }
+  .navlink::after{ content:''; position:absolute; left:0; bottom:-5px; width:0; height:1px; background:currentColor; transition:width .35s ease; }
+  .navlink:hover::after{ width:100%; }
+  .navlink.current::after{ width:100%; }
+  .pcard{ cursor:pointer; position:relative; display:inline-block; line-height:0; }
+  .pcard img{ display:block; height:420px; width:auto; max-width:100%; transition:transform .7s cubic-bezier(.2,.6,.2,1); }
+  .pcard:hover img{ transform:translateY(-10px); }
+  .pcard:hover .penquire{ opacity:1; transform:translateY(0); }
+  .product-grid{ display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:center; gap:52px 44px; }
+  .product-card{ display:inline-flex; flex-direction:column; flex:0 0 auto; align-items:center; text-decoration:none; color:inherit; animation:cardIn .55s cubic-bezier(.2,.6,.2,1) both; }
+  .product-meta{ margin-top:16px; text-align:center; }
+  .filt{ transition:color .3s ease; cursor:pointer; }
+  .btn-fill{ cursor:pointer; transition:background .4s ease, color .4s ease; }
+  .btn-fill:hover{ background:#9a4f33 !important; color:#F4F1EA !important; border-color:#9a4f33 !important; }
+  .footlink{ cursor:pointer; transition:color .3s ease; color:inherit; text-decoration:none; }
+  .footlink:hover{ color:#F4F1EA; }
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="width:100%; overflow-x:hidden;">
+
+  <!-- NAV -->
+  <div data-nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:24px 48px;">
+    <div style="display:flex; gap:34px; font-size:14px; letter-spacing:0.02em; flex:1;">
+      <a class="navlink current" href="Calibro Products.dc.html">Products</a><a class="navlink" href="Calibro Products.dc.html">Collection 2026</a><a class="navlink" href="#">About</a>
+    </div>
+    <a href="Calibro.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:25px; letter-spacing:0.42em; font-weight:500; padding-left:0.42em; color:inherit; text-decoration:none;">CALIBRO</a>
+    <div style="display:flex; gap:28px; justify-content:flex-end; font-size:14px; letter-spacing:0.02em; flex:1;">
+      <span class="navlink">EN&nbsp;·&nbsp;IT</span><span class="navlink">Get in touch</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <section style="padding:172px 56px 0; max-width:1500px; margin:0 auto;">
+    <div data-reveal style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:24px;">Custom Furniture · UAE &amp; GCC</div>
+    <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:64px; align-items:end;">
+      <h1 data-reveal style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:80px; line-height:0.98; letter-spacing:0.005em; margin:0;">Our<br><span style="font-style:italic; font-size:62px;">Collection</span></h1>
+      <p data-reveal style="font-size:16px; line-height:1.8; color:#544e44; max-width:420px; margin:0 0 8px;">Every piece manufactured and delivered from our Dubai factory — made to your exact specification, from materials and finishes to custom dimensions.</p>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <section style="position:sticky; top:71px; z-index:40; background:rgba(240,237,232,0.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid rgba(28,26,23,0.07); margin-top:72px;">
+    <div style="max-width:1500px; margin:0 auto; padding:18px 56px; display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; gap:32px;">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+          <span class="filt" onClick="{{ f.onClick }}" style="position:relative; padding-bottom:8px; font-size:14px; letter-spacing:0.02em; color:{{ f.color }};">
+            {{ f.label }}
+            <sc-if value="{{ f.active }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:0; bottom:0; width:100%; height:1px; background:#1C1A17;"></span></sc-if>
+          </span>
+        </sc-for>
+      </div>
+      <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.04em; color:#9a9183;">{{ count }} pieces</div>
+    </div>
+  </section>
+
+  <!-- PRODUCT GRID -->
+  <section style="max-width:1500px; margin:0 auto; padding:64px 56px 40px;">
+    <div class="product-grid" style="opacity:{{ gridOpacity }}; transition:opacity .22s ease;">
+      <sc-for list="{{ products }}" as="p" hint-placeholder-count="9">
+        <a href="Calibro Product.dc.html" class="product-card">
+          <div class="pcard">
+            <sc-if value="{{ p.isNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:0; left:0; z-index:3; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#9a4f33; line-height:1.4;">New</span></sc-if>
+            <img src="{{ p.src }}" alt="{{ p.alt }}">
+            <div class="penquire" style="position:absolute; left:0; right:0; bottom:0; padding:14px 0; display:flex; justify-content:space-between; align-items:center; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:#6f685c; opacity:0; transform:translateY(8px); transition:opacity .4s ease, transform .4s ease;">
+              <span>{{ p.sub }}</span><span>View →</span>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#1C1A17; line-height:1.2;"><span style="font-weight:600;">{{ p.family }}</span> <span style="font-weight:400; font-style:italic; color:#6f685c;">{{ p.type }}</span></div>
+            <div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:#a39b8c; margin-top:5px;">{{ p.cat }}</div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <section style="padding:20px 56px 120px;">
+    <div data-reveal style="max-width:1500px; margin:0 auto; background:#ECE7DD; padding:72px 64px; display:flex; align-items:center; justify-content:space-between; gap:48px; flex-wrap:wrap;">
+      <div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:40px; line-height:1.1; margin:0 0 12px;">Designing a space?</h2>
+        <p style="font-size:16px; line-height:1.7; color:#544e44; margin:0; max-width:480px;">Every piece is made to order with customizable materials, finishes and dimensions. Our team works alongside professionals across the UAE and GCC.</p>
+      </div>
+      <span class="btn-fill" style="display:inline-flex; align-items:center; gap:12px; background:#1C1A17; color:#F4F1EA; padding:17px 34px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; white-space:nowrap;">Get in touch <span style="font-size:16px;">→</span></span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#1C1A17; color:#9d978a; padding:90px 48px 44px;">
+    <div style="max-width:1500px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr 1fr; gap:64px;">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:38px; letter-spacing:0.3em; color:#F4F1EA; padding-left:0.3em; margin-bottom:22px;">CALIBRO</div>
+        <p style="font-size:14px; line-height:1.7; max-width:280px; margin:0;">Custom furniture manufacturing across the UAE and GCC. Built to stand out, built to last.</p>
+      </div>
+      <div>
+        <div style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#6b6459; margin-bottom:22px;">Collection</div>
+        <div style="columns:3; column-gap:32px; font-size:14px; line-height:2.1;">
+          <sc-for list="{{ footerProducts }}" as="f" hint-placeholder-count="16">
+            <div class="footlink" style="break-inside:avoid;"><span style="color:#cfc8ba;">{{ f.family }}</span> {{ f.type }}</div>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#6b6459; margin-bottom:22px;">Calibro</div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14px;">
+          <a class="footlink" href="#" style="color:inherit; text-decoration:none;">About</a>
+          <a class="footlink" href="#" style="color:inherit; text-decoration:none;">Gallery</a>
+          <a class="footlink" href="#" style="color:inherit; text-decoration:none;">Professionals</a>
+          <a class="footlink" href="#" style="color:inherit; text-decoration:none;">Privacy Policy</a>
+          <a class="footlink" href="#" style="color:inherit; text-decoration:none;">Get in touch</a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1500px; margin:64px auto 0; padding-top:28px; border-top:1px solid rgba(244,241,234,0.1); font-size:12px; color:#6b6459; line-height:1.7;">© 2011 — 2026 Calibro. Custom furniture manufacturing · Dubai, UAE.</div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: 'All', fading: false };
+
+  componentDidMount() {
+    const root = this.rootEl;
+    if (!root) return;
+    const els = root.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+      els.forEach((e) => io.observe(e));
+    } else {
+      els.forEach((e) => e.classList.add('in'));
+    }
+  }
+
+  select(c) {
+    if (c === this.state.active) return;
+    this.setState({ fading: true });
+    setTimeout(() => this.setState({ active: c, fading: false }), 200);
+  }
+
+  renderVals() {
+    const U = 'uploads/Products - Mohdern - 6_22_2026 9-37-39 PM/';
+    const img = (f) => U + f;
+
+    const all = [
+    { family: 'Bold', type: 'Armchair', sub: 'Armchair · Fabric or Leather', cat: 'Chairs', isNew: false, src: img('bold-armchair-00.png') },
+    { family: 'Bold', type: 'Modular Sofa', sub: 'Modular · Fabric or Leather', cat: 'Sofas', isNew: true, src: img('bold-modular-system-00-01.png') },
+    { family: 'Bold', type: 'Dining Armchair', sub: 'Dining · Upholstered', cat: 'Chairs', isNew: false, src: img('bold-dining-armchair-00.png') },
+    { family: 'Bold', type: 'Lounge Chair', sub: 'Lounge · Fabric or Leather', cat: 'Chairs', isNew: true, src: img('bold-lounge-chair-00.png') },
+    { family: 'Bold', type: 'Dining Chair', sub: 'Dining · Upholstered', cat: 'Chairs', isNew: true, src: img('bold-dining-chair-00.png') },
+    { family: 'Bold', type: 'Daybed 170', sub: 'Daybed · Fabric', cat: 'Sofas', isNew: false, src: img('bold-daybed-170-00.png') },
+      { family: 'Bold', type: 'Sofa Curved', sub: 'Curved · Fabric or Leather', cat: 'Sofas', isNew: true, src: img('bold-sofa-curved-00.png') },
+      { family: 'Bold', type: 'Sofa', sub: 'Upholstered · Custom sizes', cat: 'Sofas', isNew: false, src: img('bold-sofa-00.png') },
+      { family: 'Bold', type: 'Coffee Table Large', sub: 'Coffee Table · Stone + Wood', cat: 'Tables', isNew: true, src: img('bold-coffee-table-large-00.png') },
+      { family: 'Bold', type: 'Coffee Table Round', sub: 'Coffee Table · Stone + Wood', cat: 'Tables', isNew: false, src: img('bold-coffee-table-round-00.png') },
+      { family: 'A-Line', type: 'Round Wood Table', sub: 'Side Table · Solid Wood', cat: 'Tables', isNew: false, src: img('a-line-table-round-wood-00.png') },
+      { family: 'A-Line', type: 'Oval Table', sub: 'Dining Table · Wood', cat: 'Tables', isNew: false, src: img('a-line-table-oval-00.png') },
+      { family: 'Dress', type: 'Oval Table', sub: 'Dining Table · Mix materials', cat: 'Tables', isNew: true, src: img('dress-table-oval-00.png') },
+      { family: 'Dress', type: 'Round Table', sub: 'Dining Table · Mix materials', cat: 'Tables', isNew: false, src: img('dress-table-round-00.png') },
+      { family: 'Pipe', type: 'Sideboard', sub: 'Storage · Custom finish', cat: 'Storage', isNew: true, src: img('pipe-sideboard-00.png') },
+      { family: 'Pipe', type: 'Cabinet', sub: 'Storage · Custom finish', cat: 'Storage', isNew: false, src: img('pipe-cabinet-00.png') },
+    ];
+
+    const active = this.state.active;
+    const cats = ['All', 'New In', 'Sofas', 'Chairs', 'Tables', 'Storage'];
+    let filtered;
+    if (active === 'All') filtered = all;
+    else if (active === 'New In') filtered = all.filter((p) => p.isNew);
+    else filtered = all.filter((p) => p.cat === active);
+
+    const filters = cats.map((c) => ({
+      label: c, active: c === active,
+      color: c === active ? '#1C1A17' : '#9b9486',
+      onClick: () => this.select(c),
+    }));
+
+    return {
+      setRoot: (el) => { this.rootEl = el; },
+      filters, count: filtered.length,
+      products: filtered.map((p) => ({ ...p, alt: p.family + ' ' + p.type })),
+      gridOpacity: this.state.fading ? 0 : 1,
+      footerProducts: all.map((p) => ({ family: p.family, type: p.type })),
+    };
+  }
+}
+</script>
+</body>
+</html>

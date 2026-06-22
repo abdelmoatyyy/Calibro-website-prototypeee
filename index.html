@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Hanken Grotesk', system-ui, sans-serif; background:#F4F1EA; color:#1C1A17; -webkit-font-smoothing:antialiased; }
+  @keyframes heroRise { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+  [data-reveal] { opacity:0; transform:translateY(32px); transition:opacity 1.05s cubic-bezier(.2,.6,.2,1), transform 1.05s cubic-bezier(.2,.6,.2,1); }
+  [data-reveal].in { opacity:1; transform:none; }
+  .stagger > *:nth-child(2){ transition-delay:.09s; }
+  .stagger > *:nth-child(3){ transition-delay:.18s; }
+  .stagger > *:nth-child(4){ transition-delay:.27s; }
+  [data-nav]{ background:transparent; color:#F4F1EA; border-bottom:1px solid transparent; transition:background .45s ease, color .45s ease, border-color .45s ease; }
+  [data-nav].scrolled{ background:rgba(244,241,234,0.9); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#1C1A17; border-bottom:1px solid rgba(28,26,23,.09); }
+  .navlink{ position:relative; cursor:pointer; }
+  .navlink::after{ content:''; position:absolute; left:0; bottom:-5px; width:0; height:1px; background:currentColor; transition:width .35s ease; }
+  .navlink:hover::after{ width:100%; }
+  .pcard:hover .prender{ transform:translateY(-12px) scale(1.045); }
+  .pcard:hover .pshadow{ opacity:1; }
+  .btn-fill{ cursor:pointer; transition:background .4s ease, color .4s ease; }
+  .btn-fill:hover{ background:#9a4f33 !important; color:#F4F1EA !important; border-color:#9a4f33 !important; }
+  .btn-line{ cursor:pointer; transition:background .4s ease, color .4s ease; }
+  .btn-line:hover{ background:#1C1A17; color:#F4F1EA; }
+  .galtile{ overflow:hidden; }
+  .galtile .galimg{ transition:transform 1.1s cubic-bezier(.2,.6,.2,1); }
+  .galtile:hover .galimg{ transform:scale(1.05); }
+  .pcard .pview{ position:absolute; left:0; right:0; bottom:18px; text-align:center; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#1C1A17; opacity:0; transform:translateY(12px); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
+  .pcard:hover .pview{ opacity:1; transform:none; }
+  .lbslider .lbarrow{ opacity:0; transition:opacity .45s ease, background .3s ease, transform .3s ease; }
+  .lbslider:hover .lbarrow{ opacity:1; }
+  .lbarrow:hover{ background:rgba(244,241,234,0.97) !important; transform:translateY(-50%) scale(1.07) !important; }
+  .lbslider .lbimg{ transform:scale(1.02); transition:transform 7s ease; }
+  .lbslider:hover .lbimg{ transform:scale(1.08); }
+  .footlink{ cursor:pointer; transition:color .3s ease; }
+  .footlink:hover{ color:#F4F1EA; }
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="width:100%; overflow-x:hidden;">
+
+  <!-- ============ NAV ============ -->
+  <div data-nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:26px 48px;">
+    <div style="display:flex; gap:34px; font-size:14px; letter-spacing:0.02em; flex:1;">
+      <a class="navlink" href="Calibro Products.dc.html" style="color:inherit; text-decoration:none;">Products</a><a class="navlink" href="Calibro Products.dc.html" style="color:inherit; text-decoration:none;">Collection 2026</a><a class="navlink" href="#" style="color:inherit; text-decoration:none;">Projects</a><a class="navlink" href="#" style="color:inherit; text-decoration:none;">Services</a><a class="navlink" href="#" style="color:inherit; text-decoration:none;">About</a>
+    </div>
+    <div style="font-family:'Cormorant Garamond',serif; font-size:25px; letter-spacing:0.42em; font-weight:500; padding-left:0.42em;">CALIBRO</div>
+    <div style="display:flex; gap:28px; justify-content:flex-end; font-size:14px; letter-spacing:0.02em; flex:1;">
+      <a class="navlink" href="#" style="color:inherit; text-decoration:none;">Login</a><span class="navlink">Get in touch</span>
+    </div>
+  </div>
+
+  <!-- ============ HERO (Direction A) ============ -->
+  <section data-hero style="position:relative; height:100vh; min-height:760px; overflow:hidden;">
+    <img src="uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/hero.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
+    <div style="position:absolute; inset:0; background:rgba(18,16,14,0.14);"></div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(18,16,14,0.52) 0%,rgba(18,16,14,0.28) 14%,rgba(18,16,14,0.08) 32%,rgba(18,16,14,0) 50%,rgba(18,16,14,0) 54%,rgba(18,16,14,0.44) 100%);"></div>
+
+    <div style="position:absolute; left:48px; bottom:58px; color:#F4F1EA; animation:heroRise 1.2s cubic-bezier(.2,.6,.2,1) both; animation-delay:.15s;">
+      <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; opacity:0.82; margin-bottom:14px;">Custom Furniture · UAE &amp; GCC</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:66px; line-height:1.0; letter-spacing:0.01em; margin:0 0 6px;">Built to<br>Specification.</div>
+      <div style="font-size:14.5px; letter-spacing:0.02em; opacity:0.88; max-width:420px; line-height:1.6;">Custom furniture manufacturing for architects, designers, developers, and private clients across the UAE and GCC.</div>
+    </div>
+    <div style="position:absolute; right:48px; bottom:58px; animation:heroRise 1.2s cubic-bezier(.2,.6,.2,1) both; animation-delay:.32s;">
+      <div class="btn-line" style="display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(244,241,234,0.7); color:#F4F1EA; padding:15px 28px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">Start Your Project <span style="font-size:16px;">→</span></div>
+    </div>
+    <div style="position:absolute; left:50%; bottom:30px; transform:translateX(-50%); color:#F4F1EA; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.16em; opacity:0.8;">SCROLL</div>
+  </section>
+
+  <!-- ============ WHO WE ARE ============ -->
+  <section style="padding:120px 48px 0;">
+    <div style="max-width:1400px; margin:0 auto;">
+      <div data-reveal style="display:grid; grid-template-columns:1fr 1.15fr; gap:80px; align-items:start; padding-bottom:80px; border-bottom:1px solid rgba(28,26,23,0.1);">
+        <div>
+          <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:24px;">Who We Are</div>
+          <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:52px; line-height:1.06; margin:0;">A custom furniture <span style="font-style:italic;">factory built</span> on accountability.</h2>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:20px; padding-top:8px;">
+          <p style="font-size:17px; line-height:1.8; color:#544e44; margin:0;">We are Calibro — a custom furniture factory partnering with architects, interior designers, developers, and private clients across the UAE and GCC.</p>
+          <p style="font-size:17px; line-height:1.8; color:#544e44; margin:0;">From bespoke joinery and handcrafted tables to large-scale production — we manufacture and deliver with precision, speed, and single-point accountability.</p>
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#1C1A17; margin:0; padding-top:6px;">18+ years of international manufacturing experience, now locally based in Dubai.</p>
+        </div>
+      </div>
+      <div data-reveal style="display:grid; grid-template-columns:repeat(4,1fr);">
+        <div style="padding:52px 40px 52px 0; border-right:1px solid rgba(28,26,23,0.1);">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:40px; line-height:1; margin-bottom:18px; color:#9a4f33;">01</div>
+          <div style="font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:12px;">Timelines Respected</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">We commit to delivery schedules and keep them — no surprises, no delays without prior notice.</p>
+        </div>
+        <div style="padding:52px 40px; border-right:1px solid rgba(28,26,23,0.1);">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:40px; line-height:1; margin-bottom:18px; color:#9a4f33;">02</div>
+          <div style="font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:12px;">Quality Assured</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">European materials, local precision assembly, and in-house quality control at every production stage.</p>
+        </div>
+        <div style="padding:52px 40px; border-right:1px solid rgba(28,26,23,0.1);">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:40px; line-height:1; margin-bottom:18px; color:#9a4f33;">03</div>
+          <div style="font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:12px;">Pricing Precise</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">Clear quotations, no hidden margins, and open-book manufacturing — from order to delivery.</p>
+        </div>
+        <div style="padding:52px 0 52px 40px;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:40px; line-height:1; margin-bottom:18px; color:#9a4f33;">04</div>
+          <div style="font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:12px;">Backed by Warranty</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">Comprehensive aftercare and warranty management handled by our own team — not offloaded.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEW COLLECTION FEATURE ============ -->
+  <section style="padding:0 0 40px;">
+    <div data-reveal style="width:100%; height:840px; position:relative; overflow:hidden;">
+      <img src="uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/collection-render-home-2026.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
+    </div>
+    <div style="padding:96px 48px; max-width:1400px; margin:0 auto;">
+      <div data-reveal style="margin-bottom:60px;">
+        <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:20px;">Who We Work With</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:48px; line-height:1.1; margin:0; max-width:640px;">Partnerships built on <span style="font-style:italic;">trust, precision,</span> and shared vision.</h2>
+      </div>
+      <div data-reveal style="display:grid; grid-template-columns:repeat(4,1fr); gap:28px;">
+        <div style="padding:36px 30px; border:1px solid rgba(28,26,23,0.12); background:#FAF8F3;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; margin-bottom:14px;">Architects &amp; Interior Designers</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0 0 18px;">Expert sampling and manufacturing with precise execution that protects your design intent.</p>
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; color:#1C1A17; margin:0;">You create. We deliver. Your vision stays yours.</p>
+        </div>
+        <div style="padding:36px 30px; border:1px solid rgba(28,26,23,0.12); background:#FAF8F3;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; margin-bottom:14px;">Developers</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">Multi-unit manufacturing, schedule discipline, production consolidation, phased deliveries, and site management at scale for hotels and residential developments.</p>
+        </div>
+        <div style="padding:36px 30px; border:1px solid rgba(28,26,23,0.12); background:#FAF8F3;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; margin-bottom:14px;">Hospitality &amp; Commercial</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">Complex specifications, thorough documentation, coordinated installation, and disciplined timelines for corporate, hospitality, and mixed-use projects.</p>
+        </div>
+        <div style="padding:36px 30px; border:1px solid rgba(28,26,23,0.12); background:#FAF8F3;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; margin-bottom:14px;">Private Clients</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">Personalized service from brief to aftercare — cost clarity, open-book manufacturing, and absolute accountability from order to delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOOKBOOK 1 ============ -->
+  <section style="padding:0 0 0;">
+    <div class="lbslider" data-reveal style="position:relative; width:100%; height:780px; overflow:hidden;">
+      <div style="display:flex; height:100%; transform:translateX({{ lb1.shift }}); transition:transform .95s cubic-bezier(.6,0,.15,1); will-change:transform;">
+        <sc-for list="{{ lb1.slides }}" as="s" hint-placeholder-count="3">
+          <div style="flex:0 0 100%; height:100%; position:relative; overflow:hidden;">
+            <div class="lbimg" style="position:absolute; inset:0; background:{{ s.bg }};"></div>
+            <div style="position:absolute; bottom:40px; left:48px; font-family:'Space Mono',monospace; font-size:12px; color:#F4F1EA; background:rgba(28,26,23,0.52); padding:7px 14px; letter-spacing:0.04em;">{{ s.caption }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div class="lbarrow" onClick="{{ lb1.prev }}" style="position:absolute; left:32px; top:50%; transform:translateY(-50%); width:54px; height:54px; border-radius:50%; background:rgba(244,241,234,0.82); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:19px; color:#1C1A17;">←</div>
+      <div class="lbarrow" onClick="{{ lb1.next }}" style="position:absolute; right:32px; top:50%; transform:translateY(-50%); width:54px; height:54px; border-radius:50%; background:rgba(244,241,234,0.82); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:19px; color:#1C1A17;">→</div>
+      <div style="position:absolute; bottom:44px; right:48px; display:flex; align-items:center; gap:18px;">
+        <div style="display:flex; gap:8px;">
+          <sc-for list="{{ lb1.dots }}" as="d" hint-placeholder-count="3">
+            <div onClick="{{ d.onClick }}" style="width:{{ d.w }}; height:3px; background:{{ d.bg }}; cursor:pointer; transition:width .4s ease, background .4s ease;"></div>
+          </sc-for>
+        </div>
+        <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#1C1A17; background:rgba(244,241,234,0.82); padding:6px 12px;">{{ lb1.counter }}</div>
+      </div>
+    </div>
+    <div class="stagger" style="display:grid; grid-template-columns:repeat(3,1fr); gap:36px; padding:80px 48px;">
+      <sc-for list="{{ row1 }}" as="p" hint-placeholder-count="3">
+        <div data-reveal style="display:flex; flex-direction:column;">
+          <div class="pcard" style="position:relative; aspect-ratio:1/1; background:#EFEAE0; overflow:hidden;">
+            <div class="pshadow" style="position:absolute; left:50%; bottom:46px; transform:translateX(-50%); width:60%; height:30px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(40,36,30,0.22), rgba(40,36,30,0) 70%); opacity:0; transition:opacity .5s ease;"></div>
+            <div class="prender" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; transition:transform .65s cubic-bezier(.2,.6,.2,1);">
+              <div style="position:absolute; inset:0; background:{{ p.bg }}; background-size:72% auto; background-repeat:no-repeat; background-position:center 55%;"></div>
+            </div>
+            <div class="pview">View →</div>
+          </div>
+          <div style="margin-top:18px; font-family:'Cormorant Garamond',serif; font-size:22px; color:#1C1A17;"><span style="font-weight:600;">{{ p.brand }}</span> <span style="font-style:italic; color:#6f685c;">{{ p.name }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============ LOOKBOOK 2 ============ -->
+  <section style="padding:0;">
+    <div class="lbslider" data-reveal style="position:relative; width:100%; height:780px; overflow:hidden;">
+      <div style="display:flex; height:100%; transform:translateX({{ lb2.shift }}); transition:transform .95s cubic-bezier(.6,0,.15,1); will-change:transform;">
+        <sc-for list="{{ lb2.slides }}" as="s" hint-placeholder-count="3">
+          <div style="flex:0 0 100%; height:100%; position:relative; overflow:hidden;">
+            <div class="lbimg" style="position:absolute; inset:0; background:{{ s.bg }};"></div>
+            <div style="position:absolute; bottom:40px; left:48px; font-family:'Space Mono',monospace; font-size:12px; color:#F4F1EA; background:rgba(28,26,23,0.52); padding:7px 14px; letter-spacing:0.04em;">{{ s.caption }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div class="lbarrow" onClick="{{ lb2.prev }}" style="position:absolute; left:32px; top:50%; transform:translateY(-50%); width:54px; height:54px; border-radius:50%; background:rgba(244,241,234,0.82); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:19px; color:#1C1A17;">←</div>
+      <div class="lbarrow" onClick="{{ lb2.next }}" style="position:absolute; right:32px; top:50%; transform:translateY(-50%); width:54px; height:54px; border-radius:50%; background:rgba(244,241,234,0.82); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:19px; color:#1C1A17;">→</div>
+      <div style="position:absolute; bottom:44px; right:48px; display:flex; align-items:center; gap:18px;">
+        <div style="display:flex; gap:8px;">
+          <sc-for list="{{ lb2.dots }}" as="d" hint-placeholder-count="3">
+            <div onClick="{{ d.onClick }}" style="width:{{ d.w }}; height:3px; background:{{ d.bg }}; cursor:pointer; transition:width .4s ease, background .4s ease;"></div>
+          </sc-for>
+        </div>
+        <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.08em; color:#1C1A17; background:rgba(244,241,234,0.82); padding:6px 12px;">{{ lb2.counter }}</div>
+      </div>
+    </div>
+    <div class="stagger" style="display:grid; grid-template-columns:repeat(3,1fr); gap:36px; padding:80px 48px;">
+      <sc-for list="{{ row2 }}" as="p" hint-placeholder-count="3">
+        <div data-reveal style="display:flex; flex-direction:column;">
+          <div class="pcard" style="position:relative; aspect-ratio:1/1; background:#EFEAE0; overflow:hidden;">
+            <div class="pshadow" style="position:absolute; left:50%; bottom:46px; transform:translateX(-50%); width:60%; height:30px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(40,36,30,0.22), rgba(40,36,30,0) 70%); opacity:0; transition:opacity .5s ease;"></div>
+            <div class="prender" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; transition:transform .65s cubic-bezier(.2,.6,.2,1);">
+              <div style="position:absolute; inset:0; background:{{ p.bg }}; background-size:72% auto; background-repeat:no-repeat; background-position:center 55%;"></div>
+            </div>
+            <div class="pview">View →</div>
+          </div>
+          <div style="margin-top:18px; font-family:'Cormorant Garamond',serif; font-size:22px; color:#1C1A17;"><span style="font-weight:600;">{{ p.brand }}</span> <span style="font-style:italic; color:#6f685c;">{{ p.name }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section style="padding:96px 48px 60px;">
+    <h2 data-reveal style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:48px; line-height:1.12; text-align:center; margin:0 0 64px;">The perfect match for <span style="font-style:italic;">your spaces</span></h2>
+    <div style="display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:200px; gap:18px; max-width:1500px; margin:0 auto;">
+      <div data-reveal class="galtile" style="grid-column:span 4; grid-row:span 2; position:relative;"><img class="galimg" src="uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/gallery-01.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;"></div>
+      <div data-reveal class="galtile" style="grid-column:span 2; grid-row:span 1; position:relative;"><img class="galimg" src="uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/gallery-02.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;"></div>
+      <div data-reveal class="galtile" style="grid-column:span 2; grid-row:span 1; position:relative;"><img class="galimg" src="uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/gallery-03.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;"></div>
+      <div data-reveal class="galtile" style="grid-column:span 2; grid-row:span 2; position:relative;"><img class="galimg" src="uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/gallery-04.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;"></div>
+      <div data-reveal class="galtile" style="grid-column:span 2; grid-row:span 1; position:relative;"><img class="galimg" src="uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/gallery-05.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;"></div>
+      <div data-reveal class="galtile" style="grid-column:span 2; grid-row:span 1; position:relative;"><img class="galimg" src="uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/gallery-06.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;"></div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE CALIBRO ============ -->
+  <section style="padding:120px 48px 0;">
+    <div style="max-width:1400px; margin:0 auto;">
+      <div data-reveal style="text-align:center; margin-bottom:70px;">
+        <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:20px;">Why Choose Calibro</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:48px; line-height:1.1; margin:0;">Raising the <span style="font-style:italic;">standard</span> for custom furniture in the UAE.</h2>
+      </div>
+      <div data-reveal style="display:grid; grid-template-columns:repeat(3,1fr); border:1px solid rgba(28,26,23,0.1);">
+        <div style="padding:44px 40px; border-right:1px solid rgba(28,26,23,0.1); border-bottom:1px solid rgba(28,26,23,0.1);">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; color:#1C1A17;">Single Point of Accountability</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">One team manages your entire procurement journey with transparent progress updates from brief to handover.</p>
+        </div>
+        <div style="padding:44px 40px; border-right:1px solid rgba(28,26,23,0.1); border-bottom:1px solid rgba(28,26,23,0.1);">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; color:#1C1A17;">Productive Risk Management</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">We anticipate lead times, programme phasing, shipping risks, and installation logistics before they become problems.</p>
+        </div>
+        <div style="padding:44px 40px; border-bottom:1px solid rgba(28,26,23,0.1);">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; color:#1C1A17;">Specification-Ready Alternatives</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">When products are unavailable, we provide equivalent options that maintain your design intent, quality, and budget.</p>
+        </div>
+        <div style="padding:44px 40px; border-right:1px solid rgba(28,26,23,0.1);">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; color:#1C1A17;">Dynamic Communication</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">Real-time progress updates, revised timelines when needed, and transparent issue resolution — always.</p>
+        </div>
+        <div style="padding:44px 40px; border-right:1px solid rgba(28,26,23,0.1);">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; color:#1C1A17;">Comprehensive Aftercare</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">Post-installation support and warranty management handled by our team — not offloaded to you or your client.</p>
+        </div>
+        <div style="padding:44px 40px;">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; color:#1C1A17;">UAE &amp; GCC Market Expertise</div>
+          <p style="font-size:14.5px; line-height:1.7; color:#544e44; margin:0;">18+ years of international manufacturing, locally based with deep knowledge of UAE customs, approvals, and delivery standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LET'S WORK TOGETHER ============ -->
+  <section style="padding:140px 48px; text-align:center;">
+    <div data-reveal style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:22px;">Get In Touch</div>
+    <h2 data-reveal style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:52px; line-height:1.08; margin:0 0 22px;">Let's turn your<br><span style="font-style:italic;">specifications into existence.</span></h2>
+    <p data-reveal style="font-size:16px; line-height:1.7; color:#544e44; max-width:520px; margin:0 auto 52px;">Whether you are starting a new project, need specification support, or want to visit our factory — we are here to help.</p>
+    <div data-reveal style="display:flex; flex-direction:column; align-items:center; gap:32px;">
+      <div style="display:flex; gap:52px; flex-wrap:wrap; justify-content:center;">
+        <a href="mailto:info@calibro.ae" style="display:flex; flex-direction:column; align-items:center; gap:6px; color:inherit; text-decoration:none;">
+          <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#9a4f33;">Email</span>
+          <span style="font-size:16px; border-bottom:1px solid rgba(28,26,23,0.3); padding-bottom:3px;">info@calibro.ae</span>
+        </a>
+        <a href="tel:+971586045588" style="display:flex; flex-direction:column; align-items:center; gap:6px; color:inherit; text-decoration:none;">
+          <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#9a4f33;">Call / WhatsApp</span>
+          <span style="font-size:16px; border-bottom:1px solid rgba(28,26,23,0.3); padding-bottom:3px;">+971 58 604 5588</span>
+        </a>
+        <a href="https://www.calibro.ae" target="_blank" style="display:flex; flex-direction:column; align-items:center; gap:6px; color:inherit; text-decoration:none;">
+          <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#9a4f33;">Website</span>
+          <span style="font-size:16px; border-bottom:1px solid rgba(28,26,23,0.3); padding-bottom:3px;">www.calibro.ae</span>
+        </a>
+      </div>
+      <span class="btn-fill" style="display:inline-flex; align-items:center; gap:12px; background:#1C1A17; color:#F4F1EA; border:1px solid #1C1A17; padding:17px 36px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer;">Start Your Project →</span>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#1C1A17; color:#9d978a; padding:90px 48px 44px;">
+    <div style="max-width:1500px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr 1fr; gap:64px;">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:38px; letter-spacing:0.3em; color:#F4F1EA; padding-left:0.3em; margin-bottom:22px;">CALIBRO</div>
+        <p style="font-size:14px; line-height:1.7; max-width:280px; margin:0;">Custom furniture manufacturing across the UAE and GCC. Built to stand out, built to last.</p>
+      </div>
+      <div>
+        <div style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#6b6459; margin-bottom:22px;">Collection</div>
+        <div style="columns:3; column-gap:32px; font-size:14px; line-height:2.1;">
+          <sc-for list="{{ footerProducts }}" as="f" hint-placeholder-count="18">
+            <div class="footlink" style="break-inside:avoid;"><span style="color:#cfc8ba;">{{ f.brand }}</span> {{ f.name }}</div>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#6b6459; margin-bottom:22px;">Calibro</div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14px;">
+          <span class="footlink">About</span>
+          <span class="footlink">Gallery</span>
+          <span class="footlink">Professionals</span>
+          <span class="footlink">Privacy Policy</span>
+          <span class="footlink">Get in touch</span>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1500px; margin:64px auto 0; padding-top:28px; border-top:1px solid rgba(244,241,234,0.1); font-size:12px; color:#6b6459; line-height:1.7;">© 2011 — 2026 Calibro. Custom furniture manufacturing · Dubai, UAE.</div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lb1: 0, lb2: 0 };
+
+  lb(id, i) { this.setState({ [id]: i }); }
+
+  componentDidMount() {
+    const root = this.rootEl;
+    if (!root) return;
+    const els = root.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+      els.forEach((e) => io.observe(e));
+    } else {
+      els.forEach((e) => e.classList.add('in'));
+    }
+    const nav = root.querySelector('[data-nav]');
+    const hero = root.querySelector('[data-hero]');
+    if (nav && hero) {
+      this._onScroll = () => {
+        const navH = nav.offsetHeight || 0;
+        nav.classList.toggle('scrolled', window.scrollY >= hero.offsetHeight - navH);
+      };
+      window.addEventListener('scroll', this._onScroll, { passive: true });
+      window.addEventListener('resize', this._onScroll, { passive: true });
+      this._onScroll();
+    }
+  }
+  componentWillUnmount() {
+    if (this._onScroll) {
+      window.removeEventListener('scroll', this._onScroll);
+      window.removeEventListener('resize', this._onScroll);
+    }
+  }
+  renderVals() {
+    const U = 'uploads/Mohdern - Designer Furniture - 6_22_2026 9-01-39 PM/';
+    const ibg = (f) => "url('" + U + f + "') center/cover no-repeat";
+    const sLb1 = [
+      { bg: ibg('1-lookbook-home.jpg'), caption: 'Lume Sofa — living room setting' },
+      { bg: ibg('2-lookbook-home.jpg'), caption: 'Lume Sofa — corner module detail' },
+      { bg: ibg('3-lookbook-home.jpg'), caption: 'Bold Sofa — evening setting' },
+    ];
+    const sLb2 = [
+      { bg: ibg('7-lookbook-home.jpg'), caption: 'Dining setting — styled scene' },
+      { bg: ibg('8-lookbook-home.jpg'), caption: 'Bold Dining Chair — detail' },
+      { bg: ibg('9-lookbook-home.jpg'), caption: 'Dining setting — full scene' },
+    ];
+    const mk = (arr, cur, id) => ({
+      slides: arr,
+      shift: '-' + (cur * 100) + '%',
+      counter: '0' + (cur + 1) + ' / 0' + arr.length,
+      prev: () => this.lb(id, (cur - 1 + arr.length) % arr.length),
+      next: () => this.lb(id, (cur + 1) % arr.length),
+      dots: arr.map((_, i) => ({ onClick: () => this.lb(id, i), w: i === cur ? '30px' : '14px', bg: i === cur ? '#1C1A17' : 'rgba(28,26,23,0.28)' })),
+    });
+    return {
+      setRoot: (el) => { this.rootEl = el; },
+      lb1: mk(sLb1, this.state.lb1, 'lb1'),
+      lb2: mk(sLb2, this.state.lb2, 'lb2'),
+      row1: [
+        { brand: 'Pietra', name: 'Coffee Table', bg: ibg('bold-coffee-table-round-00.png') },
+        { brand: 'Lume', name: 'Modular Sofa', bg: ibg('bold-modular-system-00-01.png') },
+        { brand: 'Sasso', name: 'Side Table', bg: ibg('a-line-table-round-wood-00.png') },
+      ],
+      row2: [
+        { brand: 'Faro', name: 'Lounge Chair', bg: ibg('bold-lounge-chair-00.png') },
+        { brand: 'Volta', name: 'Dining Chair', bg: ibg('bold-dining-chair-00.png') },
+        { brand: 'Corda', name: 'Armchair', bg: ibg('bold-dining-armchair-00.png') },
+      ],
+      footerProducts: [
+        { brand: 'Faro', name: 'Armchair' },
+        { brand: 'Faro', name: 'Lounge Chair' },
+        { brand: 'Lume', name: 'Modular Sofa' },
+        { brand: 'Onda', name: 'Modular Sofa' },
+        { brand: 'Corda', name: 'Armchair' },
+        { brand: 'Volta', name: 'Dining Chair' },
+        { brand: 'Volta', name: 'Bench' },
+        { brand: 'Pietra', name: 'Coffee Table' },
+        { brand: 'Pietra', name: 'Coffee Table Round' },
+        { brand: 'Sasso', name: 'Side Table' },
+        { brand: 'Riga', name: 'Sideboard' },
+        { brand: 'Riga', name: 'Cabinet' },
+        { brand: 'Mira', name: 'Mirror' },
+        { brand: 'Nodo', name: 'Pouf' },
+        { brand: 'Dress', name: 'Dining Table' },
+        { brand: 'Kyoto', name: 'Coffee Table' },
+        { brand: 'Petra', name: 'Dining Table' },
+        { brand: 'Onda', name: 'Lounge Island' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

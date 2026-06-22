@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Hanken Grotesk', system-ui, sans-serif; background:#F4F1EA; color:#1C1A17; -webkit-font-smoothing:antialiased; }
+  [data-reveal] { opacity:0; transform:translateY(30px); transition:opacity 1s cubic-bezier(.2,.6,.2,1), transform 1s cubic-bezier(.2,.6,.2,1); }
+  [data-reveal].in { opacity:1; transform:none; }
+  [data-nav]{ background:rgba(244,241,234,0.9); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#1C1A17; border-bottom:1px solid rgba(28,26,23,.09); }
+  .navlink{ position:relative; cursor:pointer; color:inherit; text-decoration:none; }
+  .navlink::after{ content:''; position:absolute; left:0; bottom:-5px; width:0; height:1px; background:currentColor; transition:width .35s ease; }
+  .navlink:hover::after{ width:100%; }
+  .thumb{ cursor:pointer; transition:opacity .3s ease; }
+  .thumb:hover{ opacity:0.7; }
+  .product-shot, .thumb-shot, .rcard-shot{ position:relative; background:#EFEAE0; overflow:hidden; }
+  .product-shot{ aspect-ratio:1/1; }
+  .thumb-shot{ aspect-ratio:1/1; }
+  .rcard-shot{ aspect-ratio:1/1; }
+  .product-shot .pshadow, .thumb-shot .pshadow, .rcard-shot .pshadow{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; mix-blend-mode:screen; pointer-events:none; }
+  .product-shot .pimage, .thumb-shot .pimage, .rcard-shot .pimage{ position:relative; z-index:1; width:100%; height:100%; object-fit:contain; display:block; transition:transform .65s cubic-bezier(.2,.6,.2,1); }
+  .rcard:hover .pimage{ transform:translateY(-10px); }
+  .dims-visual{ position:relative; aspect-ratio:1/1; background:#ECE7DD; border:1px solid rgba(28,26,23,0.08); overflow:hidden; }
+  .dims-visual .pimage, .dims-visual .doverlay{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .dims-visual .doverlay{ pointer-events:none; z-index:2; }
+  .swatch{ cursor:pointer; transition:transform .25s ease; }
+  .swatch:hover{ transform:translateY(-2px); }
+  .btn-fill{ cursor:pointer; transition:background .4s ease, color .4s ease; }
+  .btn-fill:hover{ background:#9a4f33 !important; color:#F4F1EA !important; border-color:#9a4f33 !important; }
+  .btn-line{ cursor:pointer; transition:background .4s ease, color .4s ease; }
+  .btn-line:hover{ background:#1C1A17; color:#F4F1EA; }
+  .footlink{ cursor:pointer; transition:color .3s ease; color:inherit; text-decoration:none; }
+  .footlink:hover{ color:#F4F1EA; }
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="width:100%; overflow-x:hidden;">
+
+  <!-- ============ NAV ============ -->
+  <div data-nav style="position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:24px 48px;">
+    <div style="display:flex; gap:34px; font-size:14px; letter-spacing:0.02em; flex:1;">
+      <a class="navlink" href="Calibro Products.dc.html">Products</a><a class="navlink" href="Calibro Products.dc.html">Collection 2026</a><a class="navlink" href="#">About</a>
+    </div>
+    <a href="Calibro.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:25px; letter-spacing:0.42em; font-weight:500; padding-left:0.42em; color:inherit; text-decoration:none;">CALIBRO</a>
+    <div style="display:flex; gap:28px; justify-content:flex-end; font-size:14px; letter-spacing:0.02em; flex:1;">
+      <span class="navlink">EN&nbsp;·&nbsp;IT</span><span class="navlink">Get in touch</span>
+    </div>
+  </div>
+
+  <!-- ============ DETAIL SPLIT ============ -->
+  <section style="max-width:1500px; margin:0 auto; padding:128px 48px 40px;">
+    <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.04em; color:#8a8273; margin-bottom:36px;"><a href="Calibro Products.dc.html" style="color:inherit; text-decoration:none;">Products</a> &nbsp;/&nbsp; <a href="Calibro Products.dc.html" style="color:inherit; text-decoration:none;">Seating</a> &nbsp;/&nbsp; <span style="color:#1C1A17;">Bold Armchair</span></div>
+
+    <div style="display:grid; grid-template-columns:1.12fr 1fr; gap:72px; align-items:start;">
+
+      <!-- gallery -->
+      <div>
+        <div class="product-shot" style="opacity:{{ mainOpacity }}; transition:opacity .25s ease;">
+          <img class="pshadow" src="{{ mainShadow }}" alt="">
+          <img class="pimage" src="{{ mainSrc }}" alt="Bold Armchair">
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-top:14px;">
+          <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="6">
+            <div class="thumb thumb-shot" onClick="{{ t.onClick }}" style="{{ t.ring }}">
+              <img class="pshadow" src="{{ t.shadow }}" alt="">
+              <img class="pimage" src="{{ t.src }}" alt="">
+              <span style="position:absolute; bottom:6px; left:6px; z-index:2; font-family:'Space Mono',monospace; font-size:9px; color:#8a8273; background:rgba(244,241,234,0.82); padding:2px 5px;">{{ t.tag }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- details (sticky) -->
+      <div style="position:sticky; top:108px;">
+        <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:18px;">New · Seating</div>
+        <h1 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:62px; line-height:0.98; margin:0 0 6px;">Bold</h1>
+        <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:30px; color:#6f685c; margin-bottom:20px;">Armchair</div>
+        <div style="font-size:13.5px; letter-spacing:0.02em; color:#8a8273; margin-bottom:30px;">Designed by Atelier Calibro · 2026</div>
+        <p style="font-size:16px; line-height:1.8; color:#544e44; margin:0 0 34px;">A sculptural armchair with a chunky, rounded silhouette upholstered in textured bouclé. Bold pairs generous proportions with a monolithic frame — a quiet statement piece made to order with customizable fabrics and finishes.</p>
+
+        <div style="height:1px; background:rgba(28,26,23,0.1); margin:0 0 30px;"></div>
+
+        <!-- upholstery -->
+        <div style="margin-bottom:30px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px;">
+            <span style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459;">Upholstery</span>
+            <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; color:#1C1A17;">{{ fabricName }}</span>
+          </div>
+          <div style="display:flex; gap:13px;">
+            <sc-for list="{{ fabrics }}" as="s" hint-placeholder-count="5">
+              <div class="swatch" onClick="{{ s.onClick }}" title="{{ s.name }}" style="width:34px; height:34px; border-radius:50%; background:{{ s.color }}; {{ s.ring }}"></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- base -->
+        <div style="margin-bottom:34px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px;">
+            <span style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6459;">Base</span>
+            <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; color:#1C1A17;">{{ baseName }}</span>
+          </div>
+          <div style="display:flex; gap:13px;">
+            <sc-for list="{{ bases }}" as="s" hint-placeholder-count="4">
+              <div class="swatch" onClick="{{ s.onClick }}" title="{{ s.name }}" style="width:34px; height:34px; border-radius:50%; background:{{ s.color }}; {{ s.ring }}"></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- quick dims -->
+        <div style="display:flex; gap:28px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.03em; color:#6f685c; margin-bottom:34px;">
+          <span>W 77</span><span>D 65</span><span>H 73</span><span>SH 42 cm</span>
+        </div>
+
+        <!-- ctas -->
+        <div style="display:flex; gap:14px; margin-bottom:22px;">
+          <span class="btn-fill" style="flex:1; text-align:center; background:#1C1A17; color:#F4F1EA; border:1px solid #1C1A17; padding:17px 24px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">Enquire to order</span>
+          <span class="btn-line" style="text-align:center; border:1px solid #1C1A17; color:#1C1A17; padding:17px 24px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">Spec sheet</span>
+        </div>
+        <div style="font-size:13px; color:#8a8273; line-height:1.6;">Made to order · Lead time 8–10 weeks · 100% Made in Italy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FULL-BLEED LIFESTYLE ============ -->
+  <section style="padding:60px 0 0;">
+    <div data-reveal style="width:100%; height:820px; position:relative; overflow:hidden;">
+      <img src="uploads/filters-quality-100-.jpg" alt="Bold Armchair in a styled living setting" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
+      <div style="position:absolute; bottom:40px; left:48px; font-family:'Space Mono',monospace; font-size:12px; color:#F4F1EA; background:rgba(28,26,23,0.52); padding:7px 14px; letter-spacing:0.04em;">Bold Armchair — styled living setting</div>
+    </div>
+  </section>
+
+  <!-- ============ MATERIALS & FINISHES ============ -->
+  <section style="max-width:1320px; margin:0 auto; padding:120px 48px 40px;">
+    <h2 data-reveal style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:46px; line-height:1.1; margin:0 0 12px;">Materials &amp; <span style="font-style:italic;">finishes</span></h2>
+    <p data-reveal style="font-size:16px; line-height:1.8; color:#544e44; max-width:560px; margin:0 0 56px;">Every Bold Armchair is upholstered and finished by hand. Choose from our curated palette of fabrics, leathers and base finishes — or enquire about a bespoke material of your own.</p>
+    <div data-reveal style="display:grid; grid-template-columns:repeat(5,1fr); gap:28px;">
+      <sc-for list="{{ materials }}" as="m" hint-placeholder-count="5">
+        <div>
+          <div style="aspect-ratio:1/1; border-radius:4px; background:{{ m.color }}; margin-bottom:14px;"></div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:19px; color:#1C1A17;">{{ m.name }}</div>
+          <div style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.04em; color:#a39b8c; margin-top:3px;">{{ m.type }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============ DIMENSIONS ============ -->
+  <section style="max-width:1320px; margin:0 auto; padding:96px 48px 40px;">
+    <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:72px; align-items:center;">
+      <div data-reveal class="dims-visual">
+        <img class="pimage" src="uploads/bold-armchair-02.png" alt="Bold Armchair dimensions">
+        <img class="doverlay" src="uploads/dimensions-metric.svg" alt="">
+      </div>
+      <div data-reveal>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:40px; margin:0 0 32px;">Dimensions</h2>
+        <div style="display:flex; flex-direction:column;">
+          <sc-for list="{{ dimensions }}" as="d" hint-placeholder-count="5">
+            <div style="display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid rgba(28,26,23,0.1); font-size:15px;">
+              <span style="color:#6f685c;">{{ d.label }}</span><span style="font-family:'Space Mono',monospace; font-size:13px; color:#1C1A17;">{{ d.value }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DESIGNER STORY ============ -->
+  <section style="padding:120px 0;">
+    <div style="max-width:1320px; margin:0 auto; padding:0 48px; display:grid; grid-template-columns:1fr 1.2fr; gap:72px; align-items:center;">
+      <div data-reveal style="aspect-ratio:3/4; background:repeating-linear-gradient(45deg,#E5DED1,#E5DED1 13px,#DBD3C4 13px,#DBD3C4 26px); position:relative;">
+        <div style="position:absolute; bottom:24px; left:24px; font-family:'Space Mono',monospace; font-size:11px; color:#6f685c; background:rgba(244,241,234,0.8); padding:5px 10px;">portrait — Atelier Calibro</div>
+      </div>
+      <div data-reveal>
+        <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:22px;">The story</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:44px; line-height:1.12; margin:0 0 26px;">An unorthodox silhouette, refined over fifty years.</h2>
+        <p style="font-size:16px; line-height:1.8; color:#544e44; margin:0 0 20px;">Faro began as a study in repose — a shell drawn to cradle the body, set on a base turned so fine it almost disappears. The contrast between mass and line is what gives the chair its quiet presence.</p>
+        <p style="font-size:16px; line-height:1.8; color:#544e44; margin:0;">Like every Calibro piece, it is made to order, allowing the craft to meet the room it is destined for.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RELATED ============ -->
+  <section style="max-width:1500px; margin:0 auto; padding:40px 48px 120px;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:48px;">
+      <h2 data-reveal style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; margin:0;">Complete the <span style="font-style:italic;">collection</span></h2>
+      <a class="navlink" href="Calibro Products.dc.html" style="font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#1C1A17;">View all →</a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:36px;">
+      <sc-for list="{{ related }}" as="p" hint-placeholder-count="3">
+        <a href="Calibro Product.dc.html" style="display:flex; flex-direction:column; text-decoration:none; color:inherit;">
+          <div class="rcard rcard-shot">
+            <img class="pshadow" src="{{ p.shadow }}" alt="">
+            <img class="pimage" src="{{ p.src }}" alt="{{ p.alt }}">
+          </div>
+          <div style="margin-top:18px; font-family:'Cormorant Garamond',serif; font-size:22px; text-align:center;"><span style="font-weight:600;">{{ p.brand }}</span> <span style="font-style:italic; color:#6f685c;">{{ p.name }}</span></div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#1C1A17; color:#9d978a; padding:90px 48px 44px;">
+    <div style="max-width:1500px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr 1fr; gap:64px;">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:38px; letter-spacing:0.3em; color:#F4F1EA; padding-left:0.3em; margin-bottom:22px;">CALIBRO</div>
+        <p style="font-size:14px; line-height:1.7; max-width:280px; margin:0;">Made-to-order Italian furniture. The essence of design, 100% Made in Italy.</p>
+      </div>
+      <div>
+        <div style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#6b6459; margin-bottom:22px;">Collection</div>
+        <div style="columns:3; column-gap:32px; font-size:14px; line-height:2.1;">
+          <sc-for list="{{ footerProducts }}" as="f" hint-placeholder-count="18">
+            <div class="footlink" style="break-inside:avoid;"><span style="color:#cfc8ba;">{{ f.brand }}</span> {{ f.name }}</div>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#6b6459; margin-bottom:22px;">Calibro</div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14px;">
+          <a class="footlink" href="#">About</a><a class="footlink" href="#">Gallery</a><a class="footlink" href="#">Professionals</a><a class="footlink" href="#">Privacy Policy</a><a class="footlink" href="#">Get in touch</a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1500px; margin:64px auto 0; padding-top:28px; border-top:1px solid rgba(244,241,234,0.1); font-size:12px; color:#6b6459; line-height:1.7;">© 2011 — 2026 Calibro. Made to order in Italy.</div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { mainIndex: 0, fabric: 0, base: 1, imgFade: false };
+
+  componentDidMount() {
+    const root = this.rootEl;
+    if (!root) return;
+    const els = root.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+      els.forEach((e) => io.observe(e));
+    } else {
+      els.forEach((e) => e.classList.add('in'));
+    }
+  }
+
+  selectImg(i) {
+    if (i === this.state.mainIndex) return;
+    this.setState({ imgFade: true });
+    setTimeout(() => this.setState({ mainIndex: i, imgFade: false }), 180);
+  }
+
+  renderVals() {
+    const U = 'uploads/';
+    const PU = 'uploads/Products - Mohdern - 6_22_2026 9-37-39 PM/';
+    const shot = (n, tag, label) => ({
+      src: U + 'bold-armchair-' + n + '.png',
+      shadow: U + 'bold-armchair-' + n + '-shadow.png',
+      tag,
+      label,
+    });
+    const imgs = [
+      shot('00', 'Front', 'Bold Armchair — front view'),
+      shot('01', '¾ View', 'Bold Armchair — three-quarter view'),
+      shot('02', 'Side', 'Bold Armchair — side profile'),
+      shot('03', 'Rear', 'Bold Armchair — rear view'),
+      shot('04', 'Profile', 'Bold Armchair — rear profile'),
+      shot('05', 'Detail', 'Bold Armchair — detail view'),
+    ];
+    const fabrics = [
+      { name: 'Bouclé Cream', color: '#E2D8C2' },
+      { name: 'Camel Leather', color: '#B98B5E' },
+      { name: 'Olive Velvet', color: '#6E6B4A' },
+      { name: 'Rust Mohair', color: '#9A4F33' },
+      { name: 'Charcoal Wool', color: '#3C3A36' },
+    ];
+    const bases = [
+      { name: 'Oiled Walnut', color: '#6B4A33' },
+      { name: 'Black Lacquer', color: '#1C1A17' },
+      { name: 'Brushed Brass', color: '#B59A6A' },
+      { name: 'Ivory Lacquer', color: '#E9E3D6' },
+    ];
+    const ringFor = (sel, dark) => sel
+      ? `box-shadow:0 0 0 2px #F4F1EA, 0 0 0 3px ${dark}; border:none;`
+      : 'box-shadow:inset 0 0 0 1px rgba(28,26,23,0.12);';
+
+    const cur = imgs[this.state.mainIndex];
+    return {
+      setRoot: (el) => { this.rootEl = el; },
+      mainSrc: cur.src,
+      mainShadow: cur.shadow,
+      mainOpacity: this.state.imgFade ? 0 : 1,
+      thumbs: imgs.map((im, i) => ({
+        src: im.src,
+        shadow: im.shadow,
+        tag: im.tag,
+        onClick: () => this.selectImg(i),
+        ring: i === this.state.mainIndex ? 'box-shadow:0 0 0 1px #1C1A17;' : '',
+      })),
+      fabrics: fabrics.map((f, i) => ({
+        name: f.name, color: f.color,
+        onClick: () => this.setState({ fabric: i }),
+        ring: ringFor(i === this.state.fabric, '#1C1A17'),
+      })),
+      bases: bases.map((b, i) => ({
+        name: b.name, color: b.color,
+        onClick: () => this.setState({ base: i }),
+        ring: ringFor(i === this.state.base, '#1C1A17'),
+      })),
+      fabricName: fabrics[this.state.fabric].name,
+      baseName: bases[this.state.base].name,
+      materials: [
+        { name: 'Bouclé', type: 'Fabric', color: '#E2D8C2' },
+        { name: 'Velvet', type: 'Fabric', color: '#6E6B4A' },
+        { name: 'Leather', type: 'Hide', color: '#B98B5E' },
+        { name: 'Walnut', type: 'Wood base', color: '#6B4A33' },
+        { name: 'Brass', type: 'Metal base', color: '#B59A6A' },
+      ],
+      dimensions: [
+        { label: 'Width', value: '77 cm' },
+        { label: 'Depth', value: '65 cm' },
+        { label: 'Height', value: '73 cm' },
+        { label: 'Seat height', value: '42 cm' },
+        { label: 'Weight', value: '18 kg' },
+      ],
+      related: [
+        { brand: 'Bold', name: 'Lounge Chair', src: PU + 'bold-lounge-chair-00.png', shadow: PU + 'bold-lounge-chair-00-shadow.png', alt: 'Bold Lounge Chair' },
+        { brand: 'Bold', name: 'Dining Chair', src: PU + 'bold-dining-chair-00.png', shadow: PU + 'bold-dining-chair-00-shadow.png', alt: 'Bold Dining Chair' },
+        { brand: 'Bold', name: 'Coffee Table Round', src: PU + 'bold-coffee-table-round-00.png', shadow: PU + 'bold-coffee-table-round-00-shadow.png', alt: 'Bold Coffee Table Round' },
+      ],
+      footerProducts: [
+        { brand: 'Faro', name: 'Armchair' }, { brand: 'Faro', name: 'Lounge Chair' },
+        { brand: 'Lume', name: 'Modular Sofa' }, { brand: 'Onda', name: 'Modular Sofa' },
+        { brand: 'Corda', name: 'Armchair' }, { brand: 'Volta', name: 'Dining Chair' },
+        { brand: 'Volta', name: 'Bench' }, { brand: 'Pietra', name: 'Coffee Table' },
+        { brand: 'Pietra', name: 'Coffee Table Round' }, { brand: 'Sasso', name: 'Side Table' },
+        { brand: 'Riga', name: 'Sideboard' }, { brand: 'Riga', name: 'Cabinet' },
+        { brand: 'Mira', name: 'Mirror' }, { brand: 'Nodo', name: 'Pouf' },
+        { brand: 'Dress', name: 'Dining Table' }, { brand: 'Kyoto', name: 'Coffee Table' },
+        { brand: 'Petra', name: 'Dining Table' }, { brand: 'Onda', name: 'Lounge Island' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

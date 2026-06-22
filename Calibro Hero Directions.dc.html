@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Hanken Grotesk', system-ui, sans-serif; }
+</style>
+</helmet>
+
+<div style="min-width:100%; width:max-content; min-height:100vh; box-sizing:border-box; padding:48px; background:#e7e5df;">
+
+  <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.04em; color:#6b6459; margin-bottom:40px;">
+    CALIBRO — HERO DIRECTIONS · pick one to build out · warm editorial · placeholders labeled
+  </div>
+
+  <!-- ============ DIRECTION A — Editorial Classic ============ -->
+  <div style="margin-bottom:64px;">
+    <div style="font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#3a352d; margin-bottom:14px;">
+      A · Editorial Classic — full-bleed image, quiet overlay
+    </div>
+    <div style="width:1440px; height:840px; background:#F4F1EA; box-shadow:0 1px 3px rgba(0,0,0,.12); overflow:hidden; position:relative; flex:none;">
+
+      <!-- nav -->
+      <div style="position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:30px 48px; color:#fff; mix-blend-mode:difference;">
+        <div style="display:flex; gap:34px; font-size:14px; letter-spacing:0.02em;">
+          <span>Products</span><span>Collection 2026</span><span>About</span>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:26px; letter-spacing:0.42em; font-weight:500; padding-left:0.42em;">CALIBRO</div>
+        <div style="display:flex; gap:28px; font-size:14px; letter-spacing:0.02em;">
+          <span>EN&nbsp;·&nbsp;IT</span><span>Get in touch</span>
+        </div>
+      </div>
+
+      <!-- image -->
+      <div style="position:absolute; inset:0; background:repeating-linear-gradient(45deg,#E5DFD3,#E5DFD3 13px,#DCD5C7 13px,#DCD5C7 26px);"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(20,18,15,0.28) 0%,rgba(20,18,15,0) 26%,rgba(20,18,15,0) 55%,rgba(20,18,15,0.42) 100%);"></div>
+      <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Space Mono',monospace; font-size:12px; color:#8a8273; background:rgba(244,241,234,0.78); padding:7px 14px; letter-spacing:0.04em;">hero image — full-bleed interior scene with hero sofa</div>
+
+      <!-- marker bottom-left -->
+      <div style="position:absolute; left:48px; bottom:54px; z-index:4; color:#F4F1EA;">
+        <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; line-height:1.5; opacity:0.92;">New</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:64px; line-height:1.0; letter-spacing:0.01em; margin:2px 0 4px;">2026 Collection</div>
+        <div style="font-size:14px; letter-spacing:0.03em; opacity:0.85; max-width:340px;">Made-to-order Italian furniture, shaped by experimentation and timeless vision.</div>
+      </div>
+      <!-- cta bottom-right -->
+      <div style="position:absolute; right:48px; bottom:54px; z-index:4;">
+        <div style="display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(244,241,234,0.7); color:#F4F1EA; padding:14px 26px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">Discover Calibro <span style="font-size:16px;">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DIRECTION B — Split Editorial ============ -->
+  <div style="margin-bottom:64px;">
+    <div style="font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#3a352d; margin-bottom:14px;">
+      B · Split Editorial — typographic left, product render right
+    </div>
+    <div style="width:1440px; height:840px; background:#F4F1EA; box-shadow:0 1px 3px rgba(0,0,0,.12); overflow:hidden; position:relative; flex:none; display:flex;">
+
+      <!-- nav (over both, ink) -->
+      <div style="position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:30px 48px; color:#1C1A17;">
+        <div style="display:flex; gap:34px; font-size:14px; letter-spacing:0.02em;">
+          <span>Products</span><span>Collection 2026</span><span>About</span>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:26px; letter-spacing:0.42em; font-weight:500; padding-left:0.42em;">CALIBRO</div>
+        <div style="display:flex; gap:28px; font-size:14px; letter-spacing:0.02em;">
+          <span>EN&nbsp;·&nbsp;IT</span><span>Get in touch</span>
+        </div>
+      </div>
+
+      <!-- left text -->
+      <div style="width:46%; height:100%; display:flex; flex-direction:column; justify-content:center; padding:0 64px;">
+        <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#9a4f33; margin-bottom:28px;">Italian furniture · made to order</div>
+        <h1 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:74px; line-height:1.02; letter-spacing:0.005em; color:#1C1A17; margin:0 0 26px;">Drawing from<br>50 years of<br>design <span style="font-style:italic;">experience</span></h1>
+        <p style="font-size:16px; line-height:1.7; color:#544e44; max-width:420px; margin:0 0 38px;">Calibro creates iconic pieces that blend traditional craft with contemporary, unorthodox twists — proudly 100% Made in Italy.</p>
+        <div style="display:flex; align-items:center; gap:12px; align-self:flex-start; background:#1C1A17; color:#F4F1EA; padding:16px 30px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">Explore the collection <span style="font-size:16px;">→</span></div>
+      </div>
+
+      <!-- right render -->
+      <div style="flex:1; height:100%; background:#ECE7DD; position:relative; border-left:1px solid rgba(28,26,23,0.07);">
+        <div style="position:absolute; inset:0; background:repeating-linear-gradient(45deg,#E5DFD3,#E5DFD3 13px,#DCD5C7 13px,#DCD5C7 26px);"></div>
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Space Mono',monospace; font-size:12px; color:#8a8273; background:rgba(244,241,234,0.82); padding:7px 14px; letter-spacing:0.04em;">product render — hero chair, soft shadow</div>
+        <div style="position:absolute; right:40px; bottom:40px; font-family:'Cormorant Garamond',serif; font-size:22px; color:#1C1A17;"><span style="font-weight:600;">Faro</span> <span style="font-style:italic; color:#6b6459;">Lounge Chair</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DIRECTION C — Big Type Statement ============ -->
+  <div style="margin-bottom:24px;">
+    <div style="font-family:'Space Mono',monospace; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#3a352d; margin-bottom:14px;">
+      C · Big Type Statement — oversized wordmark, floating render, negative space
+    </div>
+    <div style="width:1440px; height:840px; background:#F1ECE2; box-shadow:0 1px 3px rgba(0,0,0,.12); overflow:hidden; position:relative; flex:none;">
+
+      <!-- nav -->
+      <div style="position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:30px 48px; color:#1C1A17;">
+        <div style="display:flex; gap:34px; font-size:14px; letter-spacing:0.02em;">
+          <span>Products</span><span>Collection 2026</span><span>About</span>
+        </div>
+        <div style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">EN&nbsp;·&nbsp;IT</div>
+      </div>
+
+      <!-- giant wordmark -->
+      <div style="position:absolute; top:128px; left:0; right:0; text-align:center; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:300px; line-height:0.8; letter-spacing:0.02em; color:#1C1A17; z-index:1;">Calibro</div>
+
+      <!-- floating render -->
+      <div style="position:absolute; top:240px; left:50%; transform:translateX(-50%); width:440px; height:440px; z-index:2;">
+        <div style="position:absolute; inset:0; background:repeating-linear-gradient(45deg,#E6E0D4,#E6E0D4 13px,#DDD6C8 13px,#DDD6C8 26px); border-radius:6px;"></div>
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Space Mono',monospace; font-size:12px; color:#857d6e; background:rgba(241,236,226,0.85); padding:7px 14px; text-align:center; letter-spacing:0.04em;">product render —<br>signature piece, centered</div>
+      </div>
+
+      <!-- caption left -->
+      <div style="position:absolute; left:48px; bottom:54px; z-index:3; max-width:300px;">
+        <div style="font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#9a4f33; margin-bottom:14px;">New · 2026 Collection</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:24px; line-height:1.35; color:#1C1A17; margin:0;">The essence of design, made to order in Italy.</p>
+      </div>
+      <!-- cta right -->
+      <div style="position:absolute; right:48px; bottom:54px; z-index:3; display:inline-flex; align-items:center; gap:12px; border-bottom:1px solid #1C1A17; color:#1C1A17; padding-bottom:6px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;">Discover Calibro <span style="font-size:16px;">→</span></div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
